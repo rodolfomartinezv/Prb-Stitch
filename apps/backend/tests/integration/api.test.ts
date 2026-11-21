@@ -38,6 +38,7 @@ describe("Backend API Integration", () => {
     expect(res.body.data.length).toBeGreaterThan(0);
   });
 
+<<<<<<< HEAD
   it.each(["cuadro-virgen-guadalupe", "cuadro-corazon", "florero-escultorico", "domino"])(
     "GET /api/v1/products/%s returns the matching product",
     async (productId) => {
@@ -48,6 +49,15 @@ describe("Backend API Integration", () => {
       expect(res.body.data.id).toBe(productId);
     },
   );
+=======
+  it("GET /api/v1/products/cuadro-virgen-guadalupe returns the matching product", async () => {
+    const res = await request(app).get(`${API_PREFIX}/products/cuadro-virgen-guadalupe`);
+
+    expect(res.status).toBe(200);
+    expect(res.body.success).toBe(true);
+    expect(res.body.data.id).toBe("cuadro-virgen-guadalupe");
+  });
+>>>>>>> c51b600abfb0cf6e2da104660a17f05ed233821c
 
   it("GET /api/v1/products/unknown returns 404", async () => {
     const res = await request(app).get(`${API_PREFIX}/products/unknown`);

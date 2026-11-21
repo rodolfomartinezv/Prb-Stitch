@@ -7,17 +7,30 @@ const FALLBACK_PRODUCTS: ProductDto[] = [
     name: "Cuadro Virgen de Guadalupe",
     category: "Arte en papel",
     subcategory: ["Cuadro", "Religioso", "Virgen"],
+<<<<<<< HEAD
     price: 120000,
     status: "Disponible",
     description: "Arte con flores de papel, varios tamaños con marco en MDF.",
     imgDesc: "Arte con flores de papel, varios tamaños con marco en MDF.",
+=======
+    price: 140000,
+    status: "Disponible",
+    description: "Cuadro Virgen de Guadalupe. Arte en papel varios tamaños con marco en MDF.",
+    imgDesc: "Cuadro Virgen de Guadalupe. Arte en papel varios tamaños con marco en MDF.",
+>>>>>>> c51b600abfb0cf6e2da104660a17f05ed233821c
     imageUrl: "images/0197345be6c5208dd361de97febfb42531c7f40b63.JPG",
     stock: 2,
     sizes: [
       {
+<<<<<<< HEAD
         id: "virgen-20x20",
         size: "20 x 20 cm",
         price: 120000,
+=======
+        id: "virgen-25x25",
+        size: "25 x 25 cm",
+        price: 140000,
+>>>>>>> c51b600abfb0cf6e2da104660a17f05ed233821c
         stock: 2,
         framecolors: [{ id: "color-blanco", name: "Blanco", hexCode: "#FFFFFF", stock: 2 }],
       },

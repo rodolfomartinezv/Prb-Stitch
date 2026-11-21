@@ -14,6 +14,7 @@ const FIXTURE_PRODUCTS = [
     id: "cuadro-virgen-guadalupe",
     name: "Cuadro Virgen de Guadalupe",
     category: "Arte en papel",
+<<<<<<< HEAD
     price: 120000,
     status: "Disponible",
     statusClass: "bg-[#83D9D9]/40 text-[#173D68]",
@@ -22,13 +23,28 @@ const FIXTURE_PRODUCTS = [
   },
   {
     id: "cuadro-corazon",
+=======
+    price: 140000,
+    status: "Disponible",
+    statusClass: "bg-[#83D9D9]/40 text-[#173D68]",
+    desc: "Arte en papel varios tamaños con marco en MDF.",
+    imgDesc: "Cuadro Virgen de Guadalupe",
+  },
+  {
+    id: "cuadro-amor",
+>>>>>>> c51b600abfb0cf6e2da104660a17f05ed233821c
     name: "Cuadro Amor",
     category: "Arte en papel",
     price: 140000,
     status: "Bajo pedido",
     statusClass: "bg-[#F5D35E]/40 text-[#281B18]",
+<<<<<<< HEAD
     desc: "Cuadro Amor. Arte en papel varios tamaños con marco en MDF.",
     imgDesc: "Cuadro Amor. Arte en papel varios tamaños con marco en MDF.",
+=======
+    desc: "Arte en papel varios tamaños con marco en MDF.",
+    imgDesc: "Cuadro Amor",
+>>>>>>> c51b600abfb0cf6e2da104660a17f05ed233821c
   },
   {
     id: "florero-escultorico",
@@ -37,9 +53,14 @@ const FIXTURE_PRODUCTS = [
     price: 380000,
     status: "Personalizable",
     statusClass: "bg-[#B7A1DF]/40 text-[#173D68]",
+<<<<<<< HEAD
     desc: "Handcrafted sculptural arch vase made of white cast concrete holding delicate dried lavender stems.",
     imgDesc:
       "Handcrafted sculptural arch vase made of white cast concrete holding delicate dried lavender stems.",
+=======
+    desc: "Moldeado a mano en cemento blanco.",
+    imgDesc: "Florero Escultórico",
+>>>>>>> c51b600abfb0cf6e2da104660a17f05ed233821c
   },
   {
     id: "domino",
@@ -49,7 +70,11 @@ const FIXTURE_PRODUCTS = [
     status: "Agotado",
     statusClass: "bg-surface-container text-outline line-through",
     desc: "Set Juego de Dominó Artesanal en resina.",
+<<<<<<< HEAD
     imgDesc: "Set Juego de Dominó Artesanal en resina.",
+=======
+    imgDesc: "Dominó",
+>>>>>>> c51b600abfb0cf6e2da104660a17f05ed233821c
   },
 ];
 

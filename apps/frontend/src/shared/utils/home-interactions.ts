@@ -724,6 +724,7 @@ export function renderFeaturedProducts(items: Product[]): void {
   });
 }
 
+<<<<<<< HEAD
 const UNAVAILABLE_PRODUCT_TITLE = "Producto no disponible";
 
 function markDetailUnavailable(): void {
@@ -825,12 +826,15 @@ function updateCategoryFilterCounts(products: Product[]): void {
   });
 }
 
+=======
+>>>>>>> c51b600abfb0cf6e2da104660a17f05ed233821c
 export async function syncProductsFromBackend(): Promise<void> {
   if (typeof window === "undefined" || typeof fetch !== "function") return;
   try {
     const remoteProducts = await getProducts();
     if (Array.isArray(remoteProducts)) {
       setCatalogProducts(remoteProducts.map(mapDtoToProduct));
+<<<<<<< HEAD
       updateCategoryFilterCounts(PRODUCTS_DATA);
       syncThematicCategoryImages(PRODUCTS_DATA);
       renderFeaturedProducts(PRODUCTS_DATA);
@@ -846,6 +850,15 @@ export async function syncProductsFromBackend(): Promise<void> {
     renderFeaturedProducts([]);
     renderCatalogItems([]);
     markDetailUnavailable();
+=======
+      renderFeaturedProducts(PRODUCTS_DATA);
+      applyCatalogFilters();
+    }
+  } catch (err) {
+    console.error("No se pudo sincronizar el catálogo desde el backend:", err);
+    renderFeaturedProducts([]);
+    renderCatalogItems([]);
+>>>>>>> c51b600abfb0cf6e2da104660a17f05ed233821c
   }
 }
 
