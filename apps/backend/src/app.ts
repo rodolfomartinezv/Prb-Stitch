@@ -17,6 +17,7 @@ export function createApp(options: AppOptions = {}): Express {
     .filter(Boolean);
 
   app.disable("x-powered-by");
+  app.set("etag", false);
   app.use(
     helmet({
       crossOriginResourcePolicy: { policy: "same-site" },

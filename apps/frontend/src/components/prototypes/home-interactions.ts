@@ -1,16 +1,21 @@
+import type { ProductDto, ProductSizeDto } from "@seahorse/shared";
+import { getProducts } from "@infrastructure/api/http-client";
 import { formatPriceCOP } from "@shared/utils/formatPrice";
+import { matchesThematicCategory, THEMATIC_CATEGORIES } from "./catalog-categories";
 export { formatPriceCOP };
 
 export interface Product {
   id: string;
   name: string;
   category: string;
+  subcategory?: string[];
   price: number;
   status: string;
   statusClass: string;
   desc: string;
   imgDesc: string;
   image?: string;
+  sizes?: ProductSizeDto[];
 }
 
 export interface CartItem {
@@ -25,73 +30,11 @@ export type CartLine = CartItem;
 
 import type { MouseEvent as ReactMouseEvent } from "react";
 
-// ESTADO GLOBAL DE PRODUCTOS - Obtenidos de Obras y Objetos Destacados
-const PRODUCTS_DATA: Product[] = [
-  {
-    id: "cuadros-virgen",
-    name: "Cuadros de la virgen",
-    category: "Arte en papel",
-    price: 140000,
-    status: "Disponible",
-    statusClass: "bg-[#83D9D9]/40 text-[#173D68]",
-    desc: "Tamaño 20 x 25 cm, marco en MDF, diseño personalizable.",
-    imgDesc: "Cuadros de la virgen. Arte en papel tamaño 20 x 25 cm con marco en MDF.",
-    image: "images/0197345be6c5208dd361de97febfb42531c7f40b63.JPG",
-  },
-  {
-    id: "cuadro-amor",
-    name: "Cuadro Amor",
-    category: "Arte en papel",
-    price: 140000,
-    status: "Bajo pedido",
-    statusClass: "bg-[#F5D35E]/40 text-[#281B18]",
-    desc: "Tamaño 20 x 25 cm, marco en MDF, ideal para regalar a quien mas quieres.",
-    imgDesc: "Cuadro Amor. Arte en papel tamaño 20 x 25 cm con marco en MDF.",
-    image: "images/01cf20ba5ae58b56de15f51843dfc4d717eb5aa0e7.JPG",
-  },
-  {
-    id: "florero-escultorico",
-    name: "Florero Escultórico",
-    category: "Cemento blanco",
-    price: 380000,
-    status: "Personalizable",
-    statusClass: "bg-[#B7A1DF]/40 text-[#173D68]",
-    desc: "Moldeado a mano en cemento blanco de alta densidad y acabado satinado.",
-    imgDesc:
-      "Handcrafted sculptural arch vase made of white cast concrete holding delicate dried lavender stems.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuBIRHsNj0FbSzjKSr8PQhpn6jOMnEbKMJFYjxR_7SPgXTqxdFjhon4d0j6HsYtakuFKECaO1_rmRiNOA9gO5fgYImCQrMO9a8pvGE851WYCIkqxIj_RYdnXpKP-3Vse3UAltvHw0KgcmU16ng9CZ900JgWxYWx61mOUdSzSZ6THNQrs20SiVshzSCwlGD8pzkSFUjiVGdu0AWOicVhUBpKCn9CkoqcarCEHmVdEDL0",
-  },
-  {
-    id: "domino",
-    name: "Dominó",
-    category: "Resina",
-    price: 120000,
-    status: "Agotado",
-    statusClass: "bg-surface-container text-outline line-through",
-    desc: "Ideal para entretenimiento en tu hogar y como detalle.",
-    imgDesc: "Set Juego de Dominó Artesanal en resina.",
-    image: "images/Domino.JPG",
-  },
-];
+// ESTADO GLOBAL DE PRODUCTOS - Cargado exclusivamente desde el backend (Neon PostgreSQL)
+const PRODUCTS_DATA: Product[] = [];
 
 // ESTADO DEL CARRITO
-let CART: CartLine[] = [
-  {
-    id: "cuadros-virgen",
-    name: "Cuadros de la virgen",
-    category: "Arte en papel",
-    price: 140000,
-    qty: 1,
-  },
-  {
-    id: "florero-escultorico",
-    name: "Florero Escultórico",
-    category: "Cemento blanco",
-    price: 380000,
-    qty: 1,
-  },
-];
+let CART: CartLine[] = [];
 
 const CART_STORAGE_KEY = "seahorse-cart";
 let CATALOG_SORT = "featured";
@@ -189,6 +132,11 @@ export function renderCatalogItems(items: Product[]): void {
             <p class="font-caption text-caption text-outline">${escapeHtml(prod.category)}</p>
             <h3 data-home-action="open-product" data-product-id="${prod.id}" class="font-headline-sm text-headline-sm text-on-surface mt-1 group-hover:text-primary transition-colors cursor-pointer">${escapeHtml(prod.name)}</h3>
             <p class="font-caption text-caption text-on-surface-variant line-clamp-2 mt-1">${escapeHtml(prod.desc)}</p>
+            ${
+              prod.sizes && prod.sizes.length > 0
+                ? `<p class="font-caption text-[11px] text-secondary mt-1">${escapeHtml(formatSizesSummary(prod.sizes))}</p>`
+                : ""
+            }
           </div>
           <div class="mt-4 pt-3 border-t border-outline-variant/15 flex items-center justify-between">
             <div>
@@ -286,24 +234,21 @@ export function applyCatalogFilters(): void {
   const allowDisponible =
     document.querySelector<HTMLInputElement>("#filter-disp-disponible")?.checked;
   const allowPedido = document.querySelector<HTMLInputElement>("#filter-disp-pedido")?.checked;
-  const allowPersonalizable = document.querySelector<HTMLInputElement>(
-    "#filter-disp-personalizable",
-  )?.checked;
-  const allowAgotado = document.querySelector<HTMLInputElement>("#filter-disp-agotado")?.checked;
 
   const filtered = PRODUCTS_DATA.filter((p) => {
     const matchSearch =
       p.name.toLowerCase().includes(searchVal) ||
       p.desc.toLowerCase().includes(searchVal) ||
       p.category.toLowerCase().includes(searchVal);
-    const matchCat = selectedCat === "all" || p.category === selectedCat;
+    const matchCat =
+      selectedCat === "all" ||
+      p.category === selectedCat ||
+      matchesThematicCategory(selectedCat, p.subcategory);
     const matchPrice = p.price <= maxPrice;
 
-    let matchStatus = false;
-    if (p.status === "Disponible" && allowDisponible) matchStatus = true;
-    if (p.status === "Bajo pedido" && allowPedido) matchStatus = true;
-    if (p.status === "Personalizable" && allowPersonalizable) matchStatus = true;
-    if (p.status === "Agotado" && allowAgotado) matchStatus = true;
+    let matchStatus = true;
+    if (p.status === "Disponible") matchStatus = Boolean(allowDisponible);
+    else if (p.status === "Bajo pedido") matchStatus = Boolean(allowPedido);
 
     return matchSearch && matchCat && matchPrice && matchStatus;
   });
@@ -338,7 +283,7 @@ export function resetFilters(): void {
     priceInput.value = "450000";
     updatePriceFilter(450000);
   }
-  ["disponible", "pedido", "personalizable", "agotado"].forEach((status) => {
+  ["disponible", "pedido"].forEach((status) => {
     const checkbox = document.getElementById(`filter-disp-${status}`);
     if (checkbox instanceof HTMLInputElement) checkbox.checked = true;
   });
@@ -350,22 +295,108 @@ export function sortCatalog(sortType: string): void {
   applyCatalogFilters();
 }
 
+function renderDetailColors(colors: NonNullable<ProductSizeDto["framecolors"]>): void {
+  const colorsEl = document.getElementById("detail-colors");
+  if (!colorsEl) return;
+  colorsEl.innerHTML = "";
+
+  if (colors.length === 0) {
+    colorsEl.innerHTML = '<span class="text-caption text-outline">Color estándar del taller</span>';
+    return;
+  }
+
+  colors.forEach((color, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className =
+      idx === 0
+        ? "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary bg-primary/10 text-primary text-body-sm font-medium"
+        : "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-outline-variant/40 text-on-surface-variant text-body-sm";
+    const swatch = color.hexCode
+      ? `<span class="w-3 h-3 rounded-full border border-outline-variant/40" style="background-color:${escapeHtml(color.hexCode)}"></span>`
+      : "";
+    btn.innerHTML = `${swatch}<span>${escapeHtml(color.name)}</span>`;
+    btn.addEventListener("click", () => {
+      colorsEl.querySelectorAll("button").forEach((b) => {
+        b.className =
+          "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-outline-variant/40 text-on-surface-variant text-body-sm";
+      });
+      btn.className =
+        "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary bg-primary/10 text-primary text-body-sm font-medium";
+    });
+    colorsEl.appendChild(btn);
+  });
+}
+
+function renderDetailSizes(prod: Product): void {
+  const sizesEl = document.getElementById("detail-sizes");
+  const priceEl = document.getElementById("detail-price");
+  const addBtnLabel = document.getElementById("detail-add-btn-label");
+  if (!sizesEl) return;
+  sizesEl.innerHTML = "";
+
+  const sizes = prod.sizes ?? [];
+  if (sizes.length === 0) {
+    sizesEl.innerHTML = '<span class="text-caption text-outline">Tamaño único</span>';
+    renderDetailColors([]);
+    if (addBtnLabel) {
+      addBtnLabel.textContent = `Agregar al carrito ($${prod.price.toLocaleString("es-CO")} COP)`;
+    }
+    return;
+  }
+
+  sizes.forEach((sizeItem, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className =
+      idx === 0
+        ? "variant-pill py-2.5 px-3 rounded-xl border-2 border-primary bg-primary-fixed/20 text-on-primary-fixed-variant font-body-sm font-medium text-left"
+        : "variant-pill py-2.5 px-3 rounded-xl border border-outline-variant/40 bg-surface-container-low text-on-surface font-body-sm font-medium text-left";
+    btn.innerHTML = `<span class="block">${escapeHtml(sizeItem.size)}</span><span class="text-caption text-outline">$${sizeItem.price.toLocaleString("es-CO")} COP · Stock: ${sizeItem.stock}</span>`;
+    btn.addEventListener("click", () => {
+      selectVariant(btn, sizeItem.size);
+      if (priceEl) priceEl.textContent = `$${sizeItem.price.toLocaleString("es-CO")} COP`;
+      if (addBtnLabel) {
+        addBtnLabel.textContent = `Agregar al carrito ($${sizeItem.price.toLocaleString("es-CO")} COP)`;
+      }
+      renderDetailColors(sizeItem.framecolors ?? []);
+    });
+    sizesEl.appendChild(btn);
+  });
+
+  const initialSize = sizes[0];
+  if (priceEl) priceEl.textContent = `$${initialSize.price.toLocaleString("es-CO")} COP`;
+  if (addBtnLabel) {
+    addBtnLabel.textContent = `Agregar al carrito ($${initialSize.price.toLocaleString("es-CO")} COP)`;
+  }
+  renderDetailColors(initialSize.framecolors ?? []);
+}
+
 // ABRIR FICHA DE PRODUCTO
 export function openProductDetail(productId: string): void {
   const prod =
     PRODUCTS_DATA.find((p) => p.id === productId) ||
     (productId === "florero-arco"
-      ? PRODUCTS_DATA.find((p) => p.id === "cuadro-amor")
+      ? PRODUCTS_DATA.find((p) => p.id === "cuadro-corazon")
       : undefined) ||
     (productId === "lienzo-mareas"
       ? PRODUCTS_DATA.find((p) => p.id === "florero-escultorico")
       : undefined);
+
+  const isCatalogRoute =
+    window.location.pathname === "/tienda" || window.location.pathname === "/product-catalog";
+  if (!isCatalogRoute) {
+    window.location.assign(`/tienda?producto=${encodeURIComponent(productId)}`);
+    return;
+  }
+
   if (!prod) return;
 
   const title = document.getElementById("detail-title");
   const breadcrumbTitle = document.getElementById("detail-title-bread");
   const breadcrumbCategory = document.getElementById("detail-category-bread");
   const price = document.getElementById("detail-price");
+  const description = document.getElementById("detail-description");
   const badge = document.getElementById("detail-badge");
   const mainImg = document.getElementById("detail-main-img") as HTMLImageElement | null;
   if (!title || !breadcrumbTitle || !breadcrumbCategory || !price || !badge) return;
@@ -373,10 +404,18 @@ export function openProductDetail(productId: string): void {
   breadcrumbTitle.textContent = prod.name;
   breadcrumbCategory.textContent = prod.category;
   price.textContent = `$${prod.price.toLocaleString("es-CO")} COP`;
+  if (description) description.textContent = prod.desc;
   badge.textContent = `${prod.status} — Hecho en Colombia`;
   if (mainImg && prod.image) {
     mainImg.src = prod.image;
     mainImg.alt = prod.imgDesc;
+  }
+
+  renderDetailSizes(prod);
+
+  const targetUrl = `${window.location.pathname}?producto=${encodeURIComponent(prod.id)}`;
+  if (window.location.search !== `?producto=${encodeURIComponent(prod.id)}`) {
+    window.history.pushState(null, "", targetUrl);
   }
 
   navigateTo("producto");
@@ -597,11 +636,224 @@ export function toggleMobileMenu(): void {
   );
 }
 
+function getStatusClass(status: string): string {
+  if (status === "Disponible") return "bg-[#83D9D9]/40 text-[#173D68]";
+  if (status === "Bajo pedido") return "bg-[#F5D35E]/40 text-[#281B18]";
+  if (status === "Personalizable") return "bg-[#B7A1DF]/40 text-[#173D68]";
+  return "bg-surface-container text-outline line-through";
+}
+
+function mapDtoToProduct(dto: ProductDto): Product {
+  const basePrice = dto.sizes?.[0]?.price ?? dto.price;
+  return {
+    id: dto.id,
+    name: dto.name,
+    category: dto.category,
+    subcategory: dto.subcategory,
+    price: basePrice,
+    status: dto.status,
+    statusClass: getStatusClass(dto.status),
+    desc: dto.description,
+    imgDesc: dto.imgDesc ?? dto.description,
+    image: dto.imageUrl,
+    sizes: dto.sizes,
+  };
+}
+
+function formatSizesSummary(sizes?: ProductSizeDto[]): string {
+  if (!sizes || sizes.length === 0) return "";
+  return sizes
+    .map((s) => {
+      const colors = s.framecolors?.map((c) => c.name).join(", ");
+      return colors ? `${s.size} (${colors})` : s.size;
+    })
+    .join(" · ");
+}
+
+export function setCatalogProducts(items: Product[]): void {
+  PRODUCTS_DATA.splice(0, PRODUCTS_DATA.length, ...items);
+}
+
+export function renderFeaturedProducts(items: Product[]): void {
+  const grid = document.getElementById("featured-products-grid");
+  if (!grid) return;
+  grid.innerHTML = "";
+
+  if (items.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "col-span-full text-center text-on-surface-variant py-8";
+    empty.textContent = "No hay productos disponibles en la base de datos.";
+    grid.appendChild(empty);
+    return;
+  }
+
+  items.slice(0, 4).forEach((prod) => {
+    const card = document.createElement("div");
+    card.className =
+      "group bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant/15 artistic-shadow-1 hover:artistic-shadow-2 transition-all flex flex-col justify-between";
+    const sizesText = formatSizesSummary(prod.sizes);
+    card.innerHTML = `
+      <div>
+        <div class="relative w-full aspect-square rounded-xl overflow-hidden mb-4 bg-surface-container-low cursor-pointer" data-home-action="open-product" data-product-id="${prod.id}">
+          <img alt="${escapeHtml(prod.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="${prod.image ?? "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="}" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-label-badge uppercase tracking-wider ${prod.statusClass} font-bold">
+            ${escapeHtml(prod.status)}
+          </span>
+        </div>
+        <p class="font-caption text-caption text-outline">${escapeHtml(prod.category)}</p>
+        <h3 data-home-action="open-product" data-product-id="${prod.id}" class="font-headline-sm text-headline-sm text-on-surface mt-1 group-hover:text-primary transition-colors cursor-pointer">${escapeHtml(prod.name)}</h3>
+        <p class="font-caption text-caption text-on-surface-variant line-clamp-2 mt-1">${escapeHtml(prod.desc)}</p>
+        ${sizesText ? `<p class="font-caption text-[11px] text-secondary mt-1">${escapeHtml(sizesText)}</p>` : ""}
+      </div>
+      <div class="mt-4 pt-3 border-t border-outline-variant/15 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] text-outline block">Precio colombia</span>
+          <span class="font-label-price text-label-price text-on-surface font-semibold">$${prod.price.toLocaleString("es-CO")} COP</span>
+        </div>
+        <div class="flex gap-1.5">
+          ${
+            prod.status !== "Agotado"
+              ? `<button data-home-action="open-product" data-product-id="${prod.id}" title="Vista rápida" class="w-9 h-9 rounded-full border border-outline-variant/40 flex items-center justify-center text-secondary hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-sm">visibility</span></button>
+                 <button data-home-action="add-product" data-product-id="${prod.id}" title="Agregar al carrito" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-surface-tint shadow-sm transition-transform active:scale-90"><span class="material-symbols-outlined text-sm">add</span></button>`
+              : `<button data-home-action="customize" title="Pedir personalizado" class="px-3 py-1.5 rounded-full text-caption font-label-badge text-primary bg-primary-fixed/40 hover:bg-primary-fixed transition-colors">Encargar</button>`
+          }
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+const UNAVAILABLE_PRODUCT_TITLE = "Producto no disponible";
+
+function markDetailUnavailable(): void {
+  const detailTitle = document.getElementById("detail-title");
+  if (detailTitle) detailTitle.textContent = UNAVAILABLE_PRODUCT_TITLE;
+}
+
+const MATERIAL_ICON_CLASS = "material-symbols-outlined";
+const THEMATIC_CENTER_CLASSES = ["flex", "items-center", "justify-center"] as const;
+const THEMATIC_IMG_CLASS =
+  "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500";
+const THEMATIC_BADGE_SELECTOR = "span.absolute.top-2\\.5";
+
+function restoreThematicCategoryIcon(mediaContainer: HTMLElement, categoryName: string): void {
+  const categoryMeta = THEMATIC_CATEGORIES.find((item) => item.name === categoryName);
+  if (!categoryMeta || mediaContainer.querySelector(`.${MATERIAL_ICON_CLASS}`)) return;
+
+  const badge = mediaContainer.querySelector(THEMATIC_BADGE_SELECTOR);
+  mediaContainer.classList.add(...THEMATIC_CENTER_CLASSES);
+
+  const mainIcon = document.createElement("span");
+  mainIcon.className = `${MATERIAL_ICON_CLASS} text-6xl ${categoryMeta.iconClass}`;
+  mainIcon.textContent = categoryMeta.icon;
+
+  const sparkleWrap = document.createElement("span");
+  sparkleWrap.className = `absolute bottom-4 right-4 ${categoryMeta.iconClass}`;
+  const sparkleIcon = document.createElement("span");
+  sparkleIcon.className = `${MATERIAL_ICON_CLASS} text-3xl`;
+  sparkleIcon.textContent = "auto_awesome";
+  sparkleWrap.appendChild(sparkleIcon);
+
+  mediaContainer.insertBefore(mainIcon, badge);
+  mediaContainer.insertBefore(sparkleWrap, badge);
+}
+
+function applyThematicCategoryImage(
+  mediaContainer: HTMLElement,
+  categoryName: string,
+  imageUrl: string,
+): void {
+  const existingImg = mediaContainer.querySelector<HTMLImageElement>(
+    "img[data-thematic-category-img]",
+  );
+  if (existingImg) {
+    existingImg.src = imageUrl;
+    return;
+  }
+
+  mediaContainer.classList.remove(...THEMATIC_CENTER_CLASSES);
+  mediaContainer.querySelectorAll(`.${MATERIAL_ICON_CLASS}`).forEach((icon) => {
+    const wrapper = icon.closest("span.bottom-4");
+    if (wrapper) wrapper.remove();
+    else icon.remove();
+  });
+
+  const img = document.createElement("img");
+  img.alt = categoryName;
+  img.className = THEMATIC_IMG_CLASS;
+  img.dataset.thematicCategoryImg = categoryName;
+  img.src = imageUrl;
+  mediaContainer.insertBefore(img, mediaContainer.querySelector(THEMATIC_BADGE_SELECTOR));
+}
+
+function syncThematicCategoryImages(products: Product[]): void {
+  document
+    .querySelectorAll<HTMLElement>("[data-thematic-category-media]")
+    .forEach((mediaContainer) => {
+      const categoryName = mediaContainer.dataset.thematicCategoryMedia;
+      if (!categoryName) return;
+
+      const matchingProduct = products.find(
+        (prod) => Boolean(prod.image) && matchesThematicCategory(categoryName, prod.subcategory),
+      );
+      if (!matchingProduct?.image) {
+        mediaContainer.querySelector("img[data-thematic-category-img]")?.remove();
+        restoreThematicCategoryIcon(mediaContainer, categoryName);
+        return;
+      }
+
+      applyThematicCategoryImage(mediaContainer, categoryName, matchingProduct.image);
+    });
+}
+
+function countProductsForCategory(products: Product[], categoryValue: string): number {
+  if (categoryValue === "all") return products.length;
+  return products.filter(
+    (prod) =>
+      prod.category === categoryValue || matchesThematicCategory(categoryValue, prod.subcategory),
+  ).length;
+}
+
+function updateCategoryFilterCounts(products: Product[]): void {
+  document.querySelectorAll<HTMLInputElement>('input[name="cat-filter"]').forEach((radio) => {
+    const labelSpan = radio.parentElement?.querySelector("span");
+    if (!labelSpan) return;
+    const baseLabel = radio.value === "all" ? "Todas las categorías" : radio.value;
+    const count = countProductsForCategory(products, radio.value);
+    labelSpan.textContent = `${baseLabel} (${count})`;
+  });
+}
+
+export async function syncProductsFromBackend(): Promise<void> {
+  if (typeof window === "undefined" || typeof fetch !== "function") return;
+  try {
+    const remoteProducts = await getProducts();
+    if (Array.isArray(remoteProducts)) {
+      setCatalogProducts(remoteProducts.map(mapDtoToProduct));
+      updateCategoryFilterCounts(PRODUCTS_DATA);
+      syncThematicCategoryImages(PRODUCTS_DATA);
+      renderFeaturedProducts(PRODUCTS_DATA);
+      applyCatalogFilters();
+      const productParam = new URLSearchParams(window.location.search).get("producto");
+      if (productParam) {
+        openProductDetail(productParam);
+      }
+    }
+  } catch (err) {
+    console.error("No se pudo sincronizar el catálogo desde el backend:", err);
+    updateCategoryFilterCounts([]);
+    renderFeaturedProducts([]);
+    renderCatalogItems([]);
+    markDetailUnavailable();
+  }
+}
+
 // INICIALIZACIÓN
 export function initializeHomePrototype(): void {
   restoreCart();
-  renderCatalogItems(PRODUCTS_DATA);
   updateCartUI();
+  void syncProductsFromBackend();
 }
 
 export function handleHomeInteraction(event: ReactMouseEvent<HTMLDivElement>): void {

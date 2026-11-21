@@ -3,10 +3,55 @@ import {
   applyCatalogFilters,
   initializeHomePrototype,
   resetFilters,
+  setCatalogProducts,
   sortCatalog,
   updateCheckoutView,
 } from "@/components/prototypes/home-interactions";
 import { THEMATIC_CATEGORIES } from "@/components/prototypes/catalog-categories";
+
+const FIXTURE_PRODUCTS = [
+  {
+    id: "cuadro-virgen-guadalupe",
+    name: "Cuadro Virgen de Guadalupe",
+    category: "Arte en papel",
+    price: 120000,
+    status: "Disponible",
+    statusClass: "bg-[#83D9D9]/40 text-[#173D68]",
+    desc: "Arte con flores de papel, varios tamaños con marco en MDF.",
+    imgDesc: "Arte con flores de papel, varios tamaños con marco en MDF.",
+  },
+  {
+    id: "cuadro-corazon",
+    name: "Cuadro Amor",
+    category: "Arte en papel",
+    price: 140000,
+    status: "Bajo pedido",
+    statusClass: "bg-[#F5D35E]/40 text-[#281B18]",
+    desc: "Cuadro Amor. Arte en papel varios tamaños con marco en MDF.",
+    imgDesc: "Cuadro Amor. Arte en papel varios tamaños con marco en MDF.",
+  },
+  {
+    id: "florero-escultorico",
+    name: "Florero Escultórico",
+    category: "Cemento blanco",
+    price: 380000,
+    status: "Personalizable",
+    statusClass: "bg-[#B7A1DF]/40 text-[#173D68]",
+    desc: "Handcrafted sculptural arch vase made of white cast concrete holding delicate dried lavender stems.",
+    imgDesc:
+      "Handcrafted sculptural arch vase made of white cast concrete holding delicate dried lavender stems.",
+  },
+  {
+    id: "domino",
+    name: "Dominó",
+    category: "Resina",
+    price: 120000,
+    status: "Agotado",
+    statusClass: "bg-surface-container text-outline line-through",
+    desc: "Set Juego de Dominó Artesanal en resina.",
+    imgDesc: "Set Juego de Dominó Artesanal en resina.",
+  },
+];
 
 describe("Papelería kawaii catalog filter", () => {
   beforeEach(() => {
@@ -30,8 +75,6 @@ describe("Papelería kawaii catalog filter", () => {
       <span id="price-range-label"></span>
       <input id="filter-disp-disponible" type="checkbox" checked />
       <input id="filter-disp-pedido" type="checkbox" checked />
-      <input id="filter-disp-personalizable" type="checkbox" checked />
-      <input id="filter-disp-agotado" type="checkbox" checked />
       <span id="catalog-count-text"></span>
       <div id="catalog-items-container"></div>
       <span id="cart-counter-badge"></span>
@@ -43,6 +86,7 @@ describe("Papelería kawaii catalog filter", () => {
       <span id="checkout-shipping"></span>
       <span id="checkout-total"></span>
     `;
+    setCatalogProducts(FIXTURE_PRODUCTS);
     resetFilters();
     const kawaiiCategory = document.querySelector<HTMLInputElement>(
       'input[name="cat-filter"][value="Papelería kawaii"]',
@@ -130,7 +174,7 @@ describe("Papelería kawaii catalog filter", () => {
 
     expect(document.querySelectorAll("#catalog-items-container h3")).toHaveLength(1);
     expect(document.querySelector("#catalog-items-container h3")?.textContent).toBe(
-      "Cuadros de la virgen",
+      "Cuadro Virgen de Guadalupe",
     );
 
     disponible.checked = false;
@@ -152,7 +196,7 @@ describe("Papelería kawaii catalog filter", () => {
         document.querySelectorAll("#catalog-items-container h3"),
         (item) => item.textContent,
       ),
-    ).toEqual(["Cuadro Amor", "Cuadros de la virgen"]);
+    ).toEqual(["Cuadro Amor", "Cuadro Virgen de Guadalupe"]);
 
     (document.querySelector('input[name="cat-filter"][value="all"]') as HTMLInputElement).checked =
       true;
@@ -181,8 +225,9 @@ describe("Papelería kawaii catalog filter", () => {
     ).checked = true;
     (document.getElementById("price-range-input") as HTMLInputElement).value = "30000";
     (document.getElementById("filter-disp-disponible") as HTMLInputElement).checked = false;
-    (document.getElementById("filter-disp-agotado") as HTMLInputElement).checked = false;
+    (document.getElementById("filter-disp-pedido") as HTMLInputElement).checked = false;
 
+    setCatalogProducts(FIXTURE_PRODUCTS);
     resetFilters();
 
     expect((document.getElementById("catalog-search-input") as HTMLInputElement).value).toBe("");
@@ -196,7 +241,7 @@ describe("Papelería kawaii catalog filter", () => {
     expect((document.getElementById("filter-disp-disponible") as HTMLInputElement).checked).toBe(
       true,
     );
-    expect((document.getElementById("filter-disp-agotado") as HTMLInputElement).checked).toBe(true);
+    expect((document.getElementById("filter-disp-pedido") as HTMLInputElement).checked).toBe(true);
     expect(document.querySelectorAll("#catalog-items-container h3")).toHaveLength(4);
   });
 
@@ -219,6 +264,55 @@ describe("Papelería kawaii catalog filter", () => {
     expect(document.getElementById("checkout-subtotal")?.textContent).toContain("50.000");
     expect(document.getElementById("checkout-shipping")?.textContent).toContain("14.000");
     expect(document.getElementById("checkout-total")?.textContent).toContain("64.000");
+  });
+
+  it("matches products in seasonal and thematic categories using product subcategories", () => {
+    setCatalogProducts([
+      {
+        ...FIXTURE_PRODUCTS[0],
+        subcategory: ["Cuadro", "Religioso", "Virgen"],
+      },
+      {
+        ...FIXTURE_PRODUCTS[1],
+        subcategory: ["Cuadro", "Amor", "Regalo"],
+      },
+      {
+        ...FIXTURE_PRODUCTS[2],
+        subcategory: ["Florero", "Decoración", "Cemento"],
+      },
+      {
+        ...FIXTURE_PRODUCTS[3],
+        subcategory: ["Juego", "Resina", "Hogar"],
+      },
+    ]);
+
+    const religiousFilter = document.querySelector<HTMLInputElement>(
+      'input[name="cat-filter"][value="Imágenes religiosas y vírgenes"]',
+    );
+    const homeFilter = document.querySelector<HTMLInputElement>(
+      'input[name="cat-filter"][value="Hogar"]',
+    );
+    if (!religiousFilter || !homeFilter) {
+      throw new Error("Missing thematic category radio filters.");
+    }
+
+    religiousFilter.checked = true;
+    applyCatalogFilters();
+    expect(
+      Array.from(
+        document.querySelectorAll("#catalog-items-container h3"),
+        (item) => item.textContent,
+      ),
+    ).toEqual(["Cuadro Virgen de Guadalupe"]);
+
+    homeFilter.checked = true;
+    applyCatalogFilters();
+    expect(
+      Array.from(
+        document.querySelectorAll("#catalog-items-container h3"),
+        (item) => item.textContent,
+      ),
+    ).toEqual(["Florero Escultórico", "Dominó"]);
   });
 
   it("recovers from malformed cart data and reports the invalid value", () => {

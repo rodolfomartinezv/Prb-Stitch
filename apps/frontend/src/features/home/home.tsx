@@ -359,7 +359,7 @@ export default function Home() {
                       Curadur&iacute;a por Material y T&eacute;cnica
                     </span>
                     <h2 className="font-headline-xl text-headline-xl-mobile sm:text-headline-xl text-on-surface font-semibold tracking-tight mt-1">
-                      Las 6 Categor&iacute;as del Estudio
+                      Categor&iacute;as del Estudio
                     </h2>
                   </div>
                   <p className="font-body-sm text-body-sm text-on-surface-variant max-w-md mt-2 md:mt-0">
@@ -439,7 +439,7 @@ export default function Home() {
                         alt="Exquisite crystal clear epoxy resin botanical coaster and jewelry display piece. Encapsulated tiny real dried hydrangeas, gold leaf flakes, and translucent oceanic turquoise swirls illuminated by direct sunlight creating pure optical prism reflections."
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         data-alt="Exquisite crystal clear epoxy resin botanical coaster and jewelry display piece. Encapsulated tiny real dried hydrangeas, gold leaf flakes, and translucent oceanic turquoise swirls illuminated by direct sunlight creating pure optical prism reflections."
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZWrDPrAoMjfAuX5HDAqWIXm4nlRZpcx_IJLoIN8SbSkRFxpa5h1yFF4Ci9qwev5ww6VWUp4x9SornJ6bu2C0QqOLTNysj7zADH4Q5dW2BI9p8gA6JsP_IBlXMIq333gBkrImTE5mh9b7sRTDvukxjDvL0_jMJK-x7cLgCm7UFC2DJ68zywfxIaB0tnShPL4aJAJmhGWFyhWPTerliEPX2a4mTEpDX9EZFByJff0g"
+                        src="images/domino.jpg"
                       />
                       <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-secondary text-surface-container-lowest text-[11px] font-label-badge font-bold">
                         Cat. 03
@@ -469,7 +469,7 @@ export default function Home() {
                         alt="Handcrafted architectural white cement arched vase and ribbed candle tray on an ivory stone pedestal. Smooth sealed matte stone texture, sculptural Scandinavian curves, minimalist studio still life."
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         data-alt="Handcrafted architectural white cement arched vase and ribbed candle tray on an ivory stone pedestal. Smooth sealed matte stone texture, sculptural Scandinavian curves, minimalist modern aesthetic with warm studio backlighting."
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbXH8jmzu_LQZnQqJIwH1uTnkFuzDdg2uppDCxOU-0FF-WOem0TQA1oR-alFSQVCQ3wSlVMm4xCyMj_9s-qQjokw8diyrBFOpma8i1MMw72iFUsZLSA1Z8k4kn11tGE7nSwbZO2A4Q9F3m-YDkm9PXnpypTlpGU28GwtSeCrgECbKGpdj-5V1KE3ZrNwnAK_Jc-RM9gDz3W6696uNnDPwA0-mNA8YfypFsvnF6mo0"
+                        src="images/Florero.jpeg"
                       />
                       <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-secondary text-surface-container-lowest text-[11px] font-label-badge font-bold">
                         Cat. 04
@@ -488,39 +488,7 @@ export default function Home() {
                       </MaterialSymbol>
                     </span>
                   </button>
-                  {/* 5. Velas */}
-                  <button
-                    className="group w-full text-left cursor-pointer rounded-2xl bg-surface-container-lowest p-4 artistic-shadow-1 hover:artistic-shadow-2 transition-all duration-300 border border-outline-variant/15 flex flex-col"
-                    onClick={() => filterCatalog("Velas")}
-                    type="button"
-                  >
-                    <div className="w-full aspect-square rounded-xl overflow-hidden relative mb-4 bg-[#FBE9E7] flex items-center justify-center">
-                      <MaterialSymbol className="material-symbols-outlined text-6xl text-[#B7473D]">
-                        light_mode
-                      </MaterialSymbol>
-                      <span className="absolute bottom-4 right-4 text-[#B7473D]">
-                        <MaterialSymbol className="material-symbols-outlined text-3xl">
-                          auto_awesome
-                        </MaterialSymbol>
-                      </span>
-                      <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-secondary text-surface-container-lowest text-[11px] font-label-badge font-bold">
-                        Cat. 05
-                      </span>
-                    </div>
-                    <h3 className="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                      Velas
-                    </h3>
-                    <p className="font-caption text-caption text-outline mt-1 flex-grow">
-                      Velas decorativas y arom&aacute;ticas para crear ambientes c&aacute;lidos.
-                    </p>
-                    <span className="font-label-badge text-caption text-primary flex items-center gap-1 mt-3">
-                      Ver velas{" "}
-                      <MaterialSymbol className="material-symbols-outlined text-[14px]">
-                        arrow_forward
-                      </MaterialSymbol>
-                    </span>
-                  </button>
-                  {/* 6. Papelería kawaii */}
+                  {/* 5. Papelería kawaii */}
                   <button
                     className="group w-full text-left cursor-pointer rounded-2xl bg-surface-container-lowest p-4 artistic-shadow-1 hover:artistic-shadow-2 transition-all duration-300 border border-outline-variant/15 flex flex-col"
                     onClick={() => filterCatalog("Papelería kawaii")}
@@ -536,7 +504,7 @@ export default function Home() {
                         </MaterialSymbol>
                       </span>
                       <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-secondary text-surface-container-lowest text-[11px] font-label-badge font-bold">
-                        Cat. 06
+                        Cat. 05
                       </span>
                     </div>
                     <h3 className="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
@@ -547,6 +515,38 @@ export default function Home() {
                     </p>
                     <span className="font-label-badge text-caption text-primary flex items-center gap-1 mt-3">
                       Ver papeler&iacute;a{" "}
+                      <MaterialSymbol className="material-symbols-outlined text-[14px]">
+                        arrow_forward
+                      </MaterialSymbol>
+                    </span>
+                  </button>
+                  {/* 6. Velas */}
+                  <button
+                    className="group w-full text-left cursor-pointer rounded-2xl bg-surface-container-lowest p-4 artistic-shadow-1 hover:artistic-shadow-2 transition-all duration-300 border border-outline-variant/15 flex flex-col"
+                    onClick={() => filterCatalog("Velas")}
+                    type="button"
+                  >
+                    <div className="w-full aspect-square rounded-xl overflow-hidden relative mb-4 bg-[#FBE9E7] flex items-center justify-center">
+                      <MaterialSymbol className="material-symbols-outlined text-6xl text-[#B7473D]">
+                        light_mode
+                      </MaterialSymbol>
+                      <span className="absolute bottom-4 right-4 text-[#B7473D]">
+                        <MaterialSymbol className="material-symbols-outlined text-3xl">
+                          auto_awesome
+                        </MaterialSymbol>
+                      </span>
+                      <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-secondary text-surface-container-lowest text-[11px] font-label-badge font-bold">
+                        Cat. 06
+                      </span>
+                    </div>
+                    <h3 className="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
+                      Velas
+                    </h3>
+                    <p className="font-caption text-caption text-outline mt-1 flex-grow">
+                      Velas decorativas y arom&aacute;ticas para crear ambientes c&aacute;lidos.
+                    </p>
+                    <span className="font-label-badge text-caption text-primary flex items-center gap-1 mt-3">
+                      Ver velas{" "}
                       <MaterialSymbol className="material-symbols-outlined text-[14px]">
                         arrow_forward
                       </MaterialSymbol>
@@ -580,18 +580,30 @@ export default function Home() {
                       type="button"
                     >
                       <div
-                        className={`w-full aspect-square rounded-xl overflow-hidden relative mb-4 ${category.backgroundClass} flex items-center justify-center`}
+                        className={`w-full aspect-square rounded-xl overflow-hidden relative mb-4 ${category.backgroundClass}${category.imageUrl ? "" : " flex items-center justify-center"}`}
+                        data-thematic-category-media={category.name}
                       >
-                        <MaterialSymbol
-                          className={`material-symbols-outlined text-6xl ${category.iconClass}`}
-                        >
-                          {category.icon}
-                        </MaterialSymbol>
-                        <span className={`absolute bottom-4 right-4 ${category.iconClass}`}>
-                          <MaterialSymbol className="material-symbols-outlined text-3xl">
-                            auto_awesome
-                          </MaterialSymbol>
-                        </span>
+                        {category.imageUrl ? (
+                          <img
+                            alt={category.name}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            data-thematic-category-img={category.name}
+                            src={category.imageUrl}
+                          />
+                        ) : (
+                          <>
+                            <MaterialSymbol
+                              className={`material-symbols-outlined text-6xl ${category.iconClass}`}
+                            >
+                              {category.icon}
+                            </MaterialSymbol>
+                            <span className={`absolute bottom-4 right-4 ${category.iconClass}`}>
+                              <MaterialSymbol className="material-symbols-outlined text-3xl">
+                                auto_awesome
+                              </MaterialSymbol>
+                            </span>
+                          </>
+                        )}
                         <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-secondary text-surface-container-lowest text-[11px] font-label-badge font-bold">
                           Cat. {String(index + 6).padStart(2, "0")}
                         </span>
@@ -636,260 +648,10 @@ export default function Home() {
                   </MaterialSymbol>
                 </button>
               </div>
-              <div
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
-                id="featured-products-grid"
-              >
-                {/* Item 1: Cuadro Virgen */}
-                <div className="group bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant/15 artistic-shadow-1 hover:artistic-shadow-2 transition-all flex flex-col justify-between">
-                  <div>
-                    <div className="relative w-full aspect-square rounded-xl overflow-hidden mb-4 bg-surface-container-low">
-                      <img
-                        alt="Cuadro virgen"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        data-alt="Cuadro virgen"
-                        src="images/0197345be6c5208dd361de97febfb42531c7f40b63.JPG"
-                      />
-                      <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-label-badge uppercase tracking-wider bg-[#83D9D9]/40 text-[#173D68] font-bold">
-                        Disponible
-                      </span>
-                      <button
-                        className="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center text-outline hover:text-error transition-colors"
-                        onClick={(event) => {
-                          toggleWishlist(event.currentTarget);
-                        }}
-                      >
-                        <MaterialSymbol className="material-symbols-outlined text-sm">
-                          favorite
-                        </MaterialSymbol>
-                      </button>
-                    </div>
-                    <p className="font-caption text-caption text-outline">Arte en papel</p>
-                    <h3 className="font-headline-sm text-headline-sm text-on-surface mt-1 group-hover:text-primary transition-colors">
-                      Cuadros de la virgen
-                    </h3>
-                    <p className="font-caption text-caption text-on-surface-variant line-clamp-2 mt-1">
-                      Tamaño 20 x 25 cm, marco en MDF, diseño personalizable
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-outline-variant/15 flex items-center justify-between">
-                    <div>
-                      <span className="text-[11px] text-outline block">Precio colombia</span>
-                      <span className="font-label-price text-label-price text-on-surface font-semibold">
-                        $140.000 COP
-                      </span>
-                    </div>
-                    <div className="flex gap-1.5">
-                      <button
-                        className="w-9 h-9 rounded-full border border-outline-variant/40 flex items-center justify-center text-secondary hover:bg-surface-container transition-colors"
-                        onClick={(event) => {
-                          openProductModal("cuadros-virgen");
-                        }}
-                        title="Vista r\xE1pida"
-                      >
-                        <MaterialSymbol className="material-symbols-outlined text-sm">
-                          visibility
-                        </MaterialSymbol>
-                      </button>
-                      <button
-                        className="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-surface-tint shadow-sm transition-transform active:scale-90"
-                        onClick={(event) => {
-                          addToCart("Cuadros de la virgen", 140000, "Papel");
-                        }}
-                        title="Agregar al carrito"
-                      >
-                        <MaterialSymbol className="material-symbols-outlined text-sm">
-                          add
-                        </MaterialSymbol>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-                {/* Item 2: Cuadro Amor */}
-                <div className="group bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant/15 artistic-shadow-1 hover:artistic-shadow-2 transition-all flex flex-col justify-between">
-                  <div>
-                    <div className="relative w-full aspect-square rounded-xl overflow-hidden mb-4 bg-surface-container-low">
-                      <img
-                        alt="Cuadro amor"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        data-alt="Cuadro amor"
-                        src="images/01cf20ba5ae58b56de15f51843dfc4d717eb5aa0e7.JPG"
-                      />
-                      <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-label-badge uppercase tracking-wider bg-[#F5D35E]/40 text-[#281B18] font-bold">
-                        Bajo pedido
-                      </span>
-                      <button
-                        className="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center text-outline hover:text-error transition-colors"
-                        onClick={(event) => {
-                          toggleWishlist(event.currentTarget);
-                        }}
-                      >
-                        <MaterialSymbol className="material-symbols-outlined text-sm">
-                          favorite
-                        </MaterialSymbol>
-                      </button>
-                    </div>
-                    <p className="font-caption text-caption text-outline">Arte en papel</p>
-                    <h3 className="font-headline-sm text-headline-sm text-on-surface mt-1 group-hover:text-primary transition-colors">
-                      Cuadro Amor
-                    </h3>
-                    <p className="font-caption text-caption text-on-surface-variant line-clamp-2 mt-1">
-                      Tamaño 20 x 25 cm, marco en MDF, ideal para regalar a quien mas quieres.
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-outline-variant/15 flex items-center justify-between">
-                    <div>
-                      <span className="text-[11px] text-outline block">Precio colombia</span>
-                      <span className="font-label-price text-label-price text-on-surface font-semibold">
-                        $140.000 COP
-                      </span>
-                    </div>
-                    <div className="flex gap-1.5">
-                      <button
-                        className="w-9 h-9 rounded-full border border-outline-variant/40 flex items-center justify-center text-secondary hover:bg-surface-container transition-colors"
-                        onClick={(event) => {
-                          openProductModal("florero-arco");
-                        }}
-                        title="Vista r\xE1pida"
-                      >
-                        <MaterialSymbol className="material-symbols-outlined text-sm">
-                          visibility
-                        </MaterialSymbol>
-                      </button>
-                      <button
-                        className="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-surface-tint shadow-sm transition-transform active:scale-90"
-                        onClick={(event) => {
-                          addToCart("Florero Escultórico Arco Sol", 140000, "Cemento blanco");
-                        }}
-                        title="Agregar al carrito"
-                      >
-                        <MaterialSymbol className="material-symbols-outlined text-sm">
-                          add
-                        </MaterialSymbol>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-                {/* Item 3: Cuadros */}
-                <div className="group bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant/15 artistic-shadow-1 hover:artistic-shadow-2 transition-all flex flex-col justify-between">
-                  <div>
-                    <div className="relative w-full aspect-square rounded-xl overflow-hidden mb-4 bg-surface-container-low">
-                      <img
-                        alt="Handcrafted sculptural arch vase made of white cast concrete holding delicate dried lavender stems."
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        data-alt="Handcrafted sculptural arch vase made of pure white cast concrete with an organic ribbed base holding delicate dried lavender stems. Minimalist architectural still life in warm sunny room."
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIRHsNj0FbSzjKSr8PQhpn6jOMnEbKMJFYjxR_7SPgXTqxdFjhon4d0j6HsYtakuFKECaO1_rmRiNOA9gO5fgYImCQrMO9a8pvGE851WYCIkqxIj_RYdnXpKP-3Vse3UAltvHw0KgcmU16ng9CZ900JgWxYWx61mOUdSzSZ6THNQrs20SiVshzSCwlGD8pzkSFUjiVGdu0AWOicVhUBpKCn9CkoqcarCEHmVdEDL0"
-                      />
-
-                      <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-label-badge uppercase tracking-wider bg-[#B7A1DF]/40 text-[#173D68] font-bold">
-                        Personalizable
-                      </span>
-                      <button
-                        className="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center text-outline hover:text-error transition-colors"
-                        onClick={(event) => {
-                          toggleWishlist(event.currentTarget);
-                        }}
-                      >
-                        <MaterialSymbol className="material-symbols-outlined text-sm">
-                          favorite
-                        </MaterialSymbol>
-                      </button>
-                    </div>
-                    <p className="font-caption text-caption text-outline">Cemento Blanco Sellado</p>
-                    <h3 className="font-headline-sm text-headline-sm text-on-surface mt-1 group-hover:text-primary transition-colors">
-                      Florero Escultórico
-                    </h3>
-                    <p className="font-caption text-caption text-on-surface-variant line-clamp-2 mt-1">
-                      Moldeado a mano en cemento blanco de alta densidad y acabado satinado.
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-outline-variant/15 flex items-center justify-between">
-                    <div>
-                      <span className="text-[11px] text-outline block">Precio colombia</span>
-                      <span className="font-label-price text-label-price text-on-surface font-semibold">
-                        $380.000 COP
-                      </span>
-                    </div>
-                    <div className="flex gap-1.5">
-                      <button
-                        className="w-9 h-9 rounded-full border border-outline-variant/40 flex items-center justify-center text-secondary hover:bg-surface-container transition-colors"
-                        onClick={(event) => {
-                          openProductModal("lienzo-mareas");
-                        }}
-                        title="Vista r\xE1pida"
-                      >
-                        <MaterialSymbol className="material-symbols-outlined text-sm">
-                          visibility
-                        </MaterialSymbol>
-                      </button>
-                      <button
-                        className="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-surface-tint shadow-sm transition-transform active:scale-90"
-                        onClick={(event) => {
-                          addToCart("Lienzo Mareas de Andrea", 380000, "Cuadros");
-                        }}
-                        title="Agregar al carrito"
-                      >
-                        <MaterialSymbol className="material-symbols-outlined text-sm">
-                          add
-                        </MaterialSymbol>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-                {/* Item 4: Estampados textiles */}
-                <div className="group bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant/15 artistic-shadow-1 hover:artistic-shadow-2 transition-all flex flex-col justify-between">
-                  <div>
-                    <div className="relative w-full aspect-square rounded-xl overflow-hidden mb-4 bg-surface-container-low">
-                      <img
-                        alt="Dominó"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        data-alt="Dominó"
-                        src="images/Domino.JPG"
-                      />
-                      <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-label-badge uppercase tracking-wider bg-surface-container text-outline line-through font-bold">
-                        Agotado
-                      </span>
-                      <button
-                        className="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center text-outline hover:text-error transition-colors"
-                        onClick={(event) => {
-                          toggleWishlist(event.currentTarget);
-                        }}
-                      >
-                        <MaterialSymbol className="material-symbols-outlined text-sm">
-                          favorite
-                        </MaterialSymbol>
-                      </button>
-                    </div>
-                    <p className="font-caption text-caption text-outline">
-                      Arte en resina para Juegos
-                    </p>
-                    <h3 className="font-headline-sm text-headline-sm text-on-surface mt-1 group-hover:text-primary transition-colors">
-                      Dominó
-                    </h3>
-                    <p className="font-caption text-caption text-on-surface-variant line-clamp-2 mt-1">
-                      Ideal para entretenimiento en tu hogar y como detalle.
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-outline-variant/15 flex items-center justify-between">
-                    <div>
-                      <span className="text-[11px] text-outline block">Precio colombia</span>
-                      <span className="font-label-price text-label-price text-on-surface font-semibold">
-                        $120.000 COP
-                      </span>
-                    </div>
-                    <div className="flex gap-1.5">
-                      <button
-                        className="px-3 py-1.5 rounded-full text-caption font-label-badge text-primary bg-primary-fixed/40 hover:bg-primary-fixed transition-colors"
-                        onClick={(event) => {
-                          navigateTo("personaliza");
-                        }}
-                        title="Pedir personalizado"
-                      >
-                        Encargar
-                      </button>
-                    </div>
-                  </div>
-                </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="featured-products-grid">
+                <p className="col-span-full text-center text-on-surface-variant py-8">
+                  Cargando piezas de autor desde la base de datos...
+                </p>
               </div>
             </section>
             {/* CALLOUT EDITORIAL: TALLER A TU MEDIDA (PERSONALIZACIÓN) */}

@@ -91,6 +91,7 @@ export async function getProducts(
 ): Promise<ProductDto[]> {
   return request<ProductDto[]>(`/products${buildProductsQuery(filters)}`, {
     method: "GET",
+    cache: "no-store",
   });
 }
 

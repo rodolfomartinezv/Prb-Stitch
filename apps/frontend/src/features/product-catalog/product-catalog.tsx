@@ -161,7 +161,7 @@ export default function ProductCatalog() {
                     type="radio"
                     value="Papelería kawaii"
                   />
-                  <span>Papeler&iacute;a kawaii</span>
+                  <span>Papeler&iacute;a kawaii (0)</span>
                 </label>
                 {THEMATIC_CATEGORIES.map((category) => (
                   <label
@@ -175,7 +175,7 @@ export default function ProductCatalog() {
                       type="radio"
                       value={category.name}
                     />
-                    <span>{category.name}</span>
+                    <span>{category.name} (0)</span>
                   </label>
                 ))}
               </div>
@@ -208,30 +208,6 @@ export default function ProductCatalog() {
                   />
                   <span className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-amber-500" /> Bajo pedido
-                  </span>
-                </label>
-                <label className="flex items-center gap-2.5 text-body-sm text-on-surface cursor-pointer">
-                  <input
-                    defaultChecked={true}
-                    className="rounded text-primary focus:ring-0"
-                    id="filter-disp-personalizable"
-                    onChange={applyCatalogFilters}
-                    type="checkbox"
-                  />
-                  <span className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-purple-500" /> Personalizable
-                  </span>
-                </label>
-                <label className="flex items-center gap-2.5 text-body-sm text-on-surface cursor-pointer">
-                  <input
-                    defaultChecked={true}
-                    className="rounded text-primary focus:ring-0"
-                    id="filter-disp-agotado"
-                    onChange={applyCatalogFilters}
-                    type="checkbox"
-                  />
-                  <span className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-gray-400" /> Agotado
                   </span>
                 </label>
               </div>
@@ -331,7 +307,7 @@ export default function ProductCatalog() {
           </span>
           <span>/</span>
           <span className="text-on-surface font-medium" id="detail-title-bread">
-            Cuadros de la virgen
+            Cargando...
           </span>
         </nav>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -339,68 +315,17 @@ export default function ProductCatalog() {
           <div className="lg:col-span-7 space-y-4">
             <div className="relative aspect-[4/3] sm:aspect-[1/1] rounded-3xl overflow-hidden bg-surface-container-low border border-outline-variant/20 artistic-shadow-2 group">
               <img
-                alt="Cuadros de la virgen. Arte en papel tamaño 20 x 25 cm con marco en MDF."
+                alt="Producto Seahorse Estudio Creativo"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 id="detail-main-img"
-                src="images/0197345be6c5208dd361de97febfb42531c7f40b63.JPG"
+                src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
               />
               <span
                 className="absolute top-4 left-4 px-3.5 py-1 rounded-full text-caption font-label-badge uppercase tracking-wider bg-[#83D9D9]/40 text-[#173D68] font-bold"
                 id="detail-badge"
               >
-                Disponible &mdash; Hecho en Colombia
+                Cargando...
               </span>
-            </div>
-            {/* Miniaturas Interactivas */}
-            <div className="grid grid-cols-4 gap-4">
-              <button
-                className="aspect-square rounded-xl overflow-hidden border-2 border-primary artistic-shadow-1"
-                onClick={(event) => {
-                  switchDetailImage(0);
-                }}
-              >
-                <img
-                  alt="Close-up detail of encapsulated dried purple and blue hydrangeas inside glassy clear resin with floating gold dust particles."
-                  className="w-full h-full object-cover"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXfL8ojP6syqQAu1zzm2-6Y0RTM9uQbTCNQQ0i_FDMI24g8_PlMV3thZcP_XfJ0PJVPvDhUzZ-HKYz4l0gfOIs-nxb5XsKbdQsb0TZPt9QkjCATL0FOCp_UPuF9IvCGOip8b0_4n8Ypou3dpShVXbq-e0cdZOcWyFUvCU-nlxyhFglPrEd4CobpWLKqMX-8kyI6WipYid5RxfwR_2zeojpH-i2DJYxD5JnY-qXt2o"
-                />
-              </button>
-              <button
-                className="aspect-square rounded-xl overflow-hidden border border-outline-variant/30 opacity-80 hover:opacity-100"
-                onClick={(event) => {
-                  switchDetailImage(1);
-                }}
-              >
-                <img
-                  alt="Angled perspective of botanical serving tray on an architectural marble and ivory table setting with sunlight glares."
-                  className="w-full h-full object-cover"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAV07cKbj81JeJqYEbBHfiLzOewFRf_hToQSbaq3KKB9DLA_k3khnjzSrQRusmVJNIMpY2cBYxBfOmVSQ3hi-4usHTCKdltlXG9-UqPqX4fWxAztp9JvJUPGFoswQCBVzom5sKQXw5eWgMk7CdljksVCeQDp_2tgNdy3WlB3R5H0ZTiS52gAjQMDv5q4CQTlOZQmafwBYrKHnmEKpuKvrUXjM6bFxrWrrg3lsdv7yA"
-                />
-              </button>
-              <button
-                className="aspect-square rounded-xl overflow-hidden border border-outline-variant/30 opacity-80 hover:opacity-100"
-                onClick={(event) => {
-                  switchDetailImage(2);
-                }}
-              >
-                <img
-                  alt="Hand of artist holding the finished botanical resin tray showing edge finish and delicate transparent gradient layers."
-                  className="w-full h-full object-cover"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXIXbbVx0tlbhm6JLdy7iAWFAOnkhOBIBpdLBZLugmpRcCbQMy_jHf3-1Nqv0EW23ohtJJU6Au2OraxU1Kstw9Hd7L24hAybyiYnC3OUF3f5xhdxAdIHFHk6wRAvCgp2Lw8qkiwxwFZSLR8HxFEM44GGRBdb3CZCgqM4PFvlyf9mjvZ5xsOvj85QfU5o2croG_9VfHZYxI5WS3p2YCMeditXqqqxu6mDbZpFLB4uY"
-                />
-              </button>
-              <button
-                className="aspect-square rounded-xl overflow-hidden border border-outline-variant/30 opacity-80 hover:opacity-100"
-                onClick={(event) => {
-                  switchDetailImage(3);
-                }}
-              >
-                <img
-                  alt="Gift packaging aesthetic box with official Seahorse Estudio Creativo wax stamp and handwritten author card."
-                  className="w-full h-full object-cover"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2s893A1uj3XFKasIdL0mJ9hNTSjoxN0m1mgEXhkNxCOX4yF7tp_zBluFzi3p-0Ir0pmM7yLbH1Ac5TuexVMq0D3EzZObx6YSjipHXMv3iTA0NAqiBArgqusa0FyRH4HoOm4hVFVVaE1iFoOFvNxkARF-p3hrEETObAaVmg0RH0vVVPbT0jMBVjLF54C33RIr2lHkzeOMvl1fYTGZSMnmQsk-xVtvkqjxHFBw2he0"
-                />
-              </button>
             </div>
           </div>
           {/* Ficha de Información de Compra (5 cols) */}
@@ -416,72 +341,35 @@ export default function ProductCatalog() {
                 className="font-headline-xl text-headline-xl-mobile sm:text-headline-xl text-on-surface font-semibold tracking-tight mt-1"
                 id="detail-title"
               >
-                Cuadros de la virgen
+                Cargando...
               </h1>
               <div className="flex items-baseline gap-3 mt-3">
                 <span
                   className="font-display-hero-mobile text-display-hero-mobile text-primary font-bold tracking-tight"
                   id="detail-price"
                 >
-                  $140.000 COP
+                  $0 COP
                 </span>
                 <span className="text-caption text-outline">IVA e impuestos locales incluidos</span>
               </div>
+              <p
+                className="font-body-md text-body-md text-on-surface-variant leading-relaxed mt-3"
+                id="detail-description"
+              />
             </div>
-            {/* Selector de Variantes (Tamaño / Flor) */}
+            {/* Selector de Variantes (Tamaño / Color del marco) */}
             <div className="space-y-4 pt-4 border-t border-outline-variant/20">
               <div>
                 <span className="font-label-badge text-caption text-on-surface uppercase tracking-wider block mb-2">
                   Selecciona Tama&ntilde;o de la Pieza:
                 </span>
-                <div className="grid grid-cols-2 gap-3" id="detail-sizes">
-                  <button
-                    className="variant-pill py-2.5 px-3 rounded-xl border-2 border-primary bg-primary-fixed/20 text-on-primary-fixed-variant font-body-sm font-medium text-left"
-                    onClick={(event) => {
-                      selectVariant(event.currentTarget, "Mediano (25 x 18 cm)");
-                    }}
-                  >
-                    <span className="block">Mediano (25 x 18 cm)</span>
-                    <span className="text-caption text-outline">Ideal para mesa de noche</span>
-                  </button>
-                  <button
-                    className="variant-pill py-2.5 px-3 rounded-xl border border-outline-variant/40 bg-surface-container-low text-on-surface font-body-sm font-medium text-left"
-                    onClick={(event) => {
-                      selectVariant(event.currentTarget, "Grande (35 x 24 cm)");
-                    }}
-                  >
-                    <span className="block">Grande (35 x 24 cm)</span>
-                    <span className="text-caption text-outline">+$45.000 COP</span>
-                  </button>
-                </div>
+                <div className="grid grid-cols-2 gap-3" id="detail-sizes" />
               </div>
               <div>
                 <span className="font-label-badge text-caption text-on-surface uppercase tracking-wider block mb-2">
-                  Gama Bot&aacute;nica:
+                  Color del marco:
                 </span>
-                <div className="flex gap-3">
-                  <button className="px-3.5 py-1.5 rounded-full border border-primary bg-primary/10 text-primary text-body-sm font-medium">
-                    Hortensias &amp; Oro
-                  </button>
-                  <button className="px-3.5 py-1.5 rounded-full border border-outline-variant/40 text-on-surface-variant text-body-sm">
-                    Lavanda Silvestre
-                  </button>
-                  <button className="px-3.5 py-1.5 rounded-full border border-outline-variant/40 text-on-surface-variant text-body-sm">
-                    Oc&eacute;ano &amp; Perla
-                  </button>
-                </div>
-              </div>
-            </div>
-            {/* Ficha de Materiales Curatorial */}
-            <div className="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/20 space-y-2 text-body-sm">
-              <p className="font-label-badge text-caption text-outline uppercase tracking-wider">
-                Ficha de Materialidad:
-              </p>
-              <div className="grid grid-cols-2 gap-2 text-on-surface-variant text-caption">
-                <div>&bull; Resina ep&oacute;xica no t&oacute;xica UV</div>
-                <div>&bull; Flores preservadas a mano</div>
-                <div>&bull; Pigmentos minerales puros</div>
-                <div>&bull; Cera protectora selladora</div>
+                <div className="flex flex-wrap gap-3" id="detail-colors" />
               </div>
             </div>
             {/* Acciones Principales */}
@@ -493,7 +381,7 @@ export default function ProductCatalog() {
                 <MaterialSymbol className="material-symbols-outlined text-lg">
                   shopping_bag
                 </MaterialSymbol>
-                <span>Agregar al carrito ($185.000 COP)</span>
+                <span id="detail-add-btn-label">Agregar al carrito</span>
               </button>
               <button
                 className="w-full py-3.5 rounded-full border-2 border-secondary text-secondary hover:bg-surface-container font-body-md font-medium transition-all flex items-center justify-center gap-2"
@@ -506,18 +394,12 @@ export default function ProductCatalog() {
               </button>
             </div>
             {/* Garantías de Taller */}
-            <div className="grid grid-cols-2 gap-4 pt-4 border-t border-outline-variant/20 text-caption text-outline">
+            <div className="flex items-center gap-4 pt-4 border-t border-outline-variant/20 text-caption text-outline">
               <div className="flex items-center gap-2">
                 <MaterialSymbol className="material-symbols-outlined text-secondary text-[20px]">
                   local_shipping
                 </MaterialSymbol>
-                <span>Env&iacute;os a todo Colombia por Coordinadora / Env&iacute;a</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <MaterialSymbol className="material-symbols-outlined text-secondary text-[20px]">
-                  verified
-                </MaterialSymbol>
-                <span>Certificado de autenticidad incluido</span>
+                <span>Env&iacute;os a todo Colombia</span>
               </div>
             </div>
           </div>
