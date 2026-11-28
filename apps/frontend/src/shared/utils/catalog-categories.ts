@@ -88,6 +88,24 @@ export const THEMATIC_CATEGORIES = [
     imageUrl: "images/Florero.jpeg",
     matchSubcategories: ["Hogar", "Decoración", "Florero"],
   },
+  {
+    name: "Niños",
+    description: "Creaciones y detalles artesanales pensados para niños.",
+    icon: "boy",
+    backgroundClass: "bg-[#E3F2FD]",
+    iconClass: "text-[#2E6EA6]",
+    imageUrl: null,
+    matchSubcategories: ["Niños"],
+  },
+  {
+    name: "Niñas",
+    description: "Creaciones y detalles artesanales pensados para niñas.",
+    icon: "girl",
+    backgroundClass: "bg-[#FCE4EC]",
+    iconClass: "text-[#C25486]",
+    imageUrl: null,
+    matchSubcategories: ["Niñas"],
+  },
 ] as const;
 
 export function matchesThematicCategory(

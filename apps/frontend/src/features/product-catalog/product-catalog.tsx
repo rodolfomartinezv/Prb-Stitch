@@ -99,16 +99,6 @@ export default function ProductCatalog() {
                     name="cat-filter"
                     onChange={applyCatalogFilters}
                     type="radio"
-                    value="Arte en papel"
-                  />
-                  <span>Arte en papel (2)</span>
-                </label>
-                <label className="flex items-center gap-2.5 text-body-sm text-on-surface cursor-pointer">
-                  <input
-                    className="text-primary focus:ring-0 rounded-full"
-                    name="cat-filter"
-                    onChange={applyCatalogFilters}
-                    type="radio"
                     value="Cemento blanco"
                   />
                   <span>Cemento blanco (1)</span>

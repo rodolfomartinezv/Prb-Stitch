@@ -19,6 +19,8 @@ const CATEGORY_HALLOWEEN = "Halloween";
 const CATEGORY_WOMAN = "Día de la mujer/madre";
 const CATEGORY_MAN = "Día del hombre/padre";
 const CATEGORY_BABIES = "Bebés";
+const CATEGORY_BOYS = "Niños";
+const CATEGORY_GIRLS = "Niñas";
 
 const SEED_SNAPSHOT_PRODUCTS: ProductDto[] = [
   {
@@ -128,6 +130,8 @@ const CATEGORIES_WITHOUT_PRODUCTS = [
   CATEGORY_CHRISTMAS,
   CATEGORY_HALLOWEEN,
   CATEGORY_BABIES,
+  CATEGORY_BOYS,
+  CATEGORY_GIRLS,
 ] as const;
 
 const ALL_THEMATIC_CASES = [
@@ -333,6 +337,8 @@ describe("Thematic categories <-> Product subcategories integration (TDD)", () =
       [CATEGORY_BABIES]: 0,
       [CATEGORY_RELIGIOUS]: 1,
       [CATEGORY_HOME]: 2,
+      [CATEGORY_BOYS]: 0,
+      [CATEGORY_GIRLS]: 0,
     };
 
     for (const [category, count] of Object.entries(expectedCounts)) {
